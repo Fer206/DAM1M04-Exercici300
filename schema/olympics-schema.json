@@ -1,0 +1,50 @@
+{
+    "type": "array",
+    "minItems": 1,
+    
+    "items": {
+        "type": "object",
+        "required": ["event", "sport", "category", "record", "athlete",
+         "games", "venue", "status", "notes"],
+        "additionalProperties": false,
+        "properties": {
+        "event": { "type": "string" },
+        "sport": { "type": "string" },
+        "category": { "type": "string" },
+        "record": {
+            "type": "object",
+            "required": ["value", "unit", "display", "set_on"],
+            "additionalProperties": false,
+            "properties": {
+                "value": { "type": "number" },
+                "unit": { "type": "string" },
+                "display": { "type": "string" },
+                "set_on": { "type": "string", "format": "date" }
+        }
+        },
+        "athlete": {
+            "type": "object",
+            "required": ["name", "country"],
+            "additionalProperties": false,
+            "properties": {
+                "name": { "type": "string" },
+                "country": { "type": "string" }
+            }
+        },
+        "games": {
+            "type": "object",
+            "required": ["year", "host_city", "season"],
+            "additionalProperties": false,
+            "properties": {
+                "year": { "type": "integer" },
+                "host_city": { "type": "string" },
+                "season": { "type": "string", "enum": ["Summer", "Winter"] }
+            }
+        },
+        "venue": { "type": "string" },
+        "status": { "type": "string" },
+        "wind": { "type": ["number", "null"] },
+        "notes": { "type": "string" }
+        } 
+    }
+}
